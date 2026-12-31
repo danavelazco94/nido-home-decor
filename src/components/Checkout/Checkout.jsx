@@ -29,7 +29,8 @@ const Checkout = () => {
         });
     };
 
-    const finalizarCompra = (e) => {
+
+    const finalizarCompra = async (e) => {
         e.preventDefault();
 
         if (
@@ -64,18 +65,21 @@ const Checkout = () => {
 
             const orderColl = collection(db, "orders");
 
-            addDoc(orderColl, order)
-                .then((res) => {
-                    setOrderId(res.id);
-                    clear();
-                })
-                .catch((err) => {
-                    console.error("Error al registrar la compra:", err);
-                    setError("No se pudo registrar la compra. Intentá nuevamente.");
-                })
-                .finally(() => setLoading(false));
+            try {
+                const res = await addDoc(orderColl, order);
+                setOrderId(res.id);
+                clear();
+
+            } catch (err) {
+                console.error("Error al registrar la compra:", err);
+                setError("No se pudo registrar la compra. Intentá nuevamente.");
+
+            } finally {
+                setLoading(false);
+            }
         }
     };
+
 
     if (!cart.length && !orderId) {
         return (

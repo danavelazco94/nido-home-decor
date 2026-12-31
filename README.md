@@ -49,6 +49,7 @@ Para organizar la interfaz se crearon los siguientes componentes:
 ## Firebase y carga de productos
 
 Se integró Firebase como servicio de backend para gestionar los productos y las órdenes de compra.
+
 Se utiliza **Cloud Firestore** como base de datos, donde se almacenan los productos de la tienda en una colección llamada `products`.
 
 La colección contiene los datos de cada producto, como:
@@ -61,15 +62,18 @@ La colección contiene los datos de cada producto, como:
 - Stock.
 - Descripción.
 
-Para obtener los productos se utilizan las funciones de Firebase Firestore, como `collection()` y `getDocs()`.
-También se implementaron consultas con `query()` y `where()` para filtrar los productos según la categoría seleccionada.
+Para obtener los productos se utilizan las funciones de Firebase Firestore, como `collection()` y `getDocs()`. También se implementaron consultas con `query()` y `where()` para filtrar los productos según la categoría seleccionada.
+
 La información se obtiene de forma asíncrona utilizando `async/await`, junto con los Hooks `useState` y `useEffect` para gestionar los datos y los estados de carga.
 
 ## Detalle de producto
 
 Se implementó la búsqueda individual de productos mediante su ID en Firestore.
+
 Para obtener un producto específico se utilizan las funciones `doc()` y `getDoc()` de Firebase.
+
 El componente `ItemDetailContainer` utiliza `useEffect` y `useState` para realizar la consulta, almacenar el producto y gestionar los estados de carga y error.
+
 Finalmente, `ItemDetail` recibe la información mediante props y muestra los datos del producto junto con el componente `ItemCount`.
 
 ## Carrito de compras
@@ -90,7 +94,9 @@ Las funcionalidades implementadas son:
 - `totalItems`: calcula la cantidad total de unidades agregadas al carrito.
 
 Para actualizar el estado se utilizan actualizaciones inmutables mediante el operador spread y métodos como `.find()`, `.map()`, `.filter()`, `.some()` y `.reduce()`.
+
 `CartProvider` envuelve la aplicación para que los componentes puedan acceder al contexto mediante el Hook `useContext()`.
+
 El carrito permite visualizar los productos agregados, sus cantidades, precios unitarios, subtotales y el total de la compra. Además, se puede eliminar cada producto individualmente o vaciar el carrito por completo.
 
 ## Navegación con React Router
@@ -110,11 +116,13 @@ Las rutas configuradas son:
 - `*`: ruta que captura direcciones inexistentes y muestra la página de error.
 
 Se utilizaron los componentes `BrowserRouter`, `Routes` y `Route` para configurar las rutas, junto con `Link` y `NavLink` para realizar la navegación.
+
 Además, se implementó `MainLayout` para mantener el Navbar y el Footer visibles en las distintas páginas de la tienda.
 
 ## Autenticación de usuarios
 
 Se implementó Firebase Authentication para gestionar el registro y el inicio de sesión de los usuarios mediante correo electrónico y contraseña.
+
 Se crearon dos archivos:
 
 - **AuthContext:** crea y exporta el contexto de autenticación.
@@ -128,11 +136,13 @@ Las funcionalidades implementadas son:
 - Persistencia de la sesión mediante `onAuthStateChanged()`.
 
 El Navbar muestra el correo electrónico del usuario cuando está autenticado y ofrece la opción de cerrar sesión. Cuando no hay una sesión activa, muestra las opciones para iniciar sesión o crear una cuenta.
+
 También se implementó `ProtectedRoute` para restringir el acceso al checkout a los usuarios autenticados.
 
 ## Checkout y registro de órdenes
 
 Se desarrolló un proceso de finalización de compra que permite ingresar y validar los datos del comprador antes de registrar una orden.
+
 Al confirmar la compra, se genera un documento en la colección `orders` de Firestore.
 
 Cada orden almacena:
@@ -144,6 +154,7 @@ Cada orden almacena:
 - Fecha de creación mediante `serverTimestamp()`.
 
 Para guardar las órdenes se utiliza `addDoc()`.
+
 Una vez registrada correctamente la compra, se muestra el identificador de la orden y se vacía el carrito.
 
 ## Reglas de seguridad de Firestore
@@ -154,6 +165,30 @@ Se configuraron reglas de seguridad para proteger los datos almacenados en Fires
 - La colección `orders` permite crear órdenes únicamente a usuarios autenticados.
 - La creación de una orden verifica que el UID almacenado coincida con el UID del usuario autenticado.
 - La lectura, modificación y eliminación de órdenes están restringidas desde el cliente.
+
+El archivo `firestore.rules`, ubicado en la raíz del proyecto, contiene las reglas de seguridad utilizadas para Firestore. Estas reglas también deben estar publicadas en Firebase Console para que se apliquen a la base de datos.
+
+## Variables de entorno
+
+El proyecto utiliza variables de entorno para configurar la conexión con Firebase sin incluir los valores de configuración directamente en el código fuente.
+
+Se incluye el archivo `.env.example` como referencia de las variables necesarias:
+
+env
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+
+Para configurar el proyecto localmente:
+
+1. Crear una copia del archivo `.env.example` y nombrarla `.env`.
+2. Completar las variables con los valores correspondientes del proyecto de Firebase.
+3. Guardar el archivo `.env` en la raíz del proyecto.
+
+El archivo `.env` está incluido en `.gitignore`, por lo que no debe subirse al repositorio.
 
 ## Instalación y ejecución
 
@@ -171,7 +206,7 @@ cd nido-home-decor
 
 npm install
 
-4. Configurar las variables de entorno de Firebase en un archivo `.env`, utilizando los nombres de variables requeridos por `src/firebase/config.js`.
+4. Configurar las variables de entorno de Firebase siguiendo las indicaciones de la sección **Variables de entorno**.
 
 5. Iniciar el servidor de desarrollo:
 
@@ -182,7 +217,7 @@ Para verificar el código y generar la compilación de producción se pueden eje
 npm run lint
 npm run build
 
-**Importante:** el archivo `.env` contiene información de configuración y no debe subirse al repositorio público.
+**Importante:** el archivo `.env` contiene valores de configuración y no debe subirse al repositorio público.
 
 ## Estado del proyecto
 
