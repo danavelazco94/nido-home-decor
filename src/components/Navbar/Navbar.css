@@ -27,14 +27,13 @@
 }
 
 .navbar-categories a:hover {
-  color: #81715F;
+    color: #81715F;
 }
 
 .navbar-categories a.active {
     color: #81715F;
     font-weight: 600;
 }
-
 
 .navbar-auth {
     display: flex;
@@ -71,4 +70,53 @@
 
 .navbar-auth button:hover {
     background-color: #81715F;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px;
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar-brand {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .navbar-logo {
+        width: 65px;
+    }
+
+    .navbar-categories {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        text-align: center;
+    }
+
+    .navbar-auth {
+        flex: 1;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .navbar-auth span {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        text-align: center;
+    }
+
+    .navbar-cart {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 }

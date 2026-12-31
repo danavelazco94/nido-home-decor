@@ -18,7 +18,7 @@ const Navbar = () => {
 
     return (
         <nav className="navbar">
-            <Link to="/">
+            <Link to="/" className="navbar-brand">
                 <img src={logo} alt="Logo de NIDO" className="navbar-logo" />
             </Link>
 
@@ -45,7 +45,9 @@ const Navbar = () => {
                 )}
             </div>
 
-            <CartWidget />
+            <div className="navbar-cart">
+                <CartWidget />
+            </div>
         </nav>
     );
 };
